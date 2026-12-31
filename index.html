@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowthPulse 2027 — Habit & Growth Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">GP</span>
+        <div>
+          <h1 class="brand-title">GrowthPulse 2027</h1>
+          <p class="brand-sub" id="tracker-day-label">Day starts at 3:00 AM</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" id="export-backup-btn">Export Backup</button>
+        <button type="button" class="btn btn-ghost" id="import-backup-btn">Import Backup</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <div id="sunday-reminder" class="banner banner-warn hidden" role="status">
+      <span>Sunday Backup Reminder: Save a JSON copy of your progress so your 2027 history stays safe.</span>
+      <button type="button" class="btn btn-sm" id="dismiss-sunday-btn">Got it</button>
+    </div>
+
+    <div id="missed-day-banner" class="banner banner-kind hidden" role="status">
+      <span>Never miss twice. Start again today.</span>
+    </div>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button type="button" class="tab active" data-page="today">Today</button>
+      <button type="button" class="tab" data-page="goals">Goals</button>
+      <button type="button" class="tab" data-page="progress">Progress</button>
+      <button type="button" class="tab" data-page="journal">Journal</button>
+      <button type="button" class="tab" data-page="news">News</button>
+      <button type="button" class="tab" data-page="rewards">Rewards</button>
+    </nav>
+
+    <main id="page-content" class="page-content"></main>
+  </div>
+
+  <div id="celebration-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="celeb-title">
+    <div class="modal-card">
+      <div class="celeb-badge" id="celeb-badge">3D</div>
+      <h2 id="celeb-title">Streak Milestone!</h2>
+      <p id="celeb-message">You earned a new badge.</p>
+      <button type="button" class="btn btn-primary" id="close-celeb-btn">Awesome!</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
